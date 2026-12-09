@@ -1,0 +1,9 @@
+# Prawdziwy inventory i sekrety
+inventory.ini
+vault.yml
+*.vault.yml
+.vault_pass*
+.env
+
+# Pliki tymczasowe Ansible
+*.retry
