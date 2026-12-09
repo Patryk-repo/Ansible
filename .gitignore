@@ -1,4 +1,4 @@
-# Prawdziwy inventory i sekrety
+# Lokalny inventory i pliki Vault
 inventory.ini
 vault.yml
 *.vault.yml

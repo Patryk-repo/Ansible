@@ -9,7 +9,7 @@ Repozytorium prezentuje praktyczne playbooki Ansible do automatyzacji zadań adm
 - zadania serwisowe dla RDS/Print Spooler,
 - diagnostykę wersji systemów i łączności,
 - przykład naprawy ustawień Windows Update,
-- podejście bez sekretów i bez produkcyjnych hostów w repozytorium.
+- przekazywanie poświadczeń i webhooków przez Ansible Vault lub zmienne.
 
 ## Struktura
 
@@ -41,15 +41,13 @@ ansible-playbook -i inventory.ini windows/ping-windows-servers.yml
 ansible-playbook -i inventory.ini windows/check-os-version-windows-servers.yml
 ```
 
-## Webhooki i sekrety
+## Powiadomienia Discord
 
-Webhook Discord jest przekazywany jako zmienna, a nie hardkodowany w repozytorium:
+Adres webhooka Discord podaj jako zmienną przy uruchomieniu:
 
 ```bash
 ansible-playbook -i inventory.ini rds/rds-print-spooler-maintenance.yml   -e "discord_webhook_url=$DISCORD_WEBHOOK_URL"
 ```
-
-Nie commituj plików `inventory.ini`, `vault.yml`, `.env` ani realnych tokenów.
 
 ## Wymagania
 
@@ -58,7 +56,3 @@ Nie commituj plików `inventory.ini`, `vault.yml`, `.env` ani realnych tokenów.
 - skonfigurowany WinRM dla hostów Windows,
 - konto z uprawnieniami administracyjnymi do wykonywanych operacji,
 - Ansible Vault lub inny bezpieczny mechanizm na poświadczenia.
-
-## Bezpieczeństwo
-
-Repozytorium jest przygotowane jako portfolio. Nazwy hostów, grup i aplikacji są przykładowe, a sekrety należy przekazywać poza repozytorium.
